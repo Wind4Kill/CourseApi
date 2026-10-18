@@ -47,7 +47,7 @@ if (app.Environment.IsProduction())
       // forwardedHeadersOptions.KnownIPNetworks.Clear();
       // forwardedHeadersOptions.KnownProxies.Clear();
       app.UseForwardedHeaders(forwardedHeadersOptions);
-      await app.MigratePendingMigrations();
+      //await app.MigratePendingMigrations();
       // app.UseHsts();
 }
 
