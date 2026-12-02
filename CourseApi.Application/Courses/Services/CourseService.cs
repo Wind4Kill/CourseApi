@@ -159,7 +159,7 @@ public class CourseService : ICourseService
             Course requestedCourse = await SearchForCourse(id, cancellationToken);
             _courseRepository.RemoveCourse(requestedCourse);
             await _unitOfWork.SaveChangesAsync();
-            await _cache.RemoveFromCacheAsync(typeof(GetCourseByIdDto), id, cancellationToken);
+            await _cache.RemoveFromCacheAsync(id, cancellationToken);
       }
 
       public async Task UpdateCourse(int id, UpdateCourseDto updateCourseDto, CancellationToken cancellationToken)
@@ -203,7 +203,7 @@ public class CourseService : ICourseService
 
 
             await _unitOfWork.SaveChangesAsync(cancellationToken);
-            await _cache.RemoveFromCacheAsync(typeof(GetCourseByIdDto), id, cancellationToken);
+            await _cache.RemoveFromCacheAsync(id, cancellationToken);
       }
 
       public async Task<GetReviewDto> AddReviewToCourse(int courseId, ReviewDto reviewDto,
@@ -235,7 +235,7 @@ public class CourseService : ICourseService
                   ReviewText = addedReview.ReviewText!,
                   ReviewRating = addedReview.ReviewRating
             };
-            await _cache.RemoveFromCacheAsync(typeof(GetCourseByIdDto), courseId, cancellationToken);
+            await _cache.RemoveFromCacheAsync(courseId, cancellationToken);
             return mappedReview;
       }
 
