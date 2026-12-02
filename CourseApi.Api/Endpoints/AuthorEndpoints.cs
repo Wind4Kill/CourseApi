@@ -1,4 +1,5 @@
 
+using CourseApi.Api.EndpointFilters;
 using CourseApi.Application.DTOs.AuthorDtos;
 using CourseApi.Application.DTOs.CourseDtos;
 using CourseApi.Application.Interfaces.Services;
@@ -43,6 +44,6 @@ public static class AuthorEndpoints
                   string? link = links.GetPathByName("GetCourseById", new { Id = createdCourse.CourseId });
 
                   return Results.Created(link, createdCourse);
-            }).Produces<GetCourseByIdDto>(204).ProducesProblem(statusCode:400);
+            }).AddEndpointFilter<CreateCourseFilter>().Produces<GetCourseByIdDto>(204).ProducesProblem(statusCode:400);
       }
 }
