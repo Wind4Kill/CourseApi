@@ -9,9 +9,9 @@ namespace CourseApi.Application.Interfaces.Services
     {
         Task AddToCacheAsync(T entity, int id, CancellationToken token);
 
-        Task<T?> TryGetValueAsync(Type entityType, int id, CancellationToken token);
+        Task<T?> TryGetValueAsync(int id, CancellationToken token);
 
-        Task RemoveFromCacheAsync(Type entityType, int id, CancellationToken token);
+        Task RemoveFromCacheAsync(int id, CancellationToken token);
 
 
     }

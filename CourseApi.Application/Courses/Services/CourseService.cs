@@ -109,7 +109,7 @@ public class CourseService : ICourseService
 
       public async Task<GetCourseByIdDto?> GetCourseById(int id, CancellationToken cancellationToken)
       {
-            GetCourseByIdDto? mappedCourse = await _cache.TryGetValueAsync(typeof(GetCourseByIdDto), id, cancellationToken);
+            GetCourseByIdDto? mappedCourse = await _cache.TryGetValueAsync(id, cancellationToken);
             if (mappedCourse is null)
             {
                   await _semaphore.WaitAsync(cancellationToken);

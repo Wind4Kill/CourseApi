@@ -23,9 +23,9 @@ namespace CourseApi.Data.Caching
             await cache.SetStringAsync(key, serializedEntity, options, token);
         }
 
-        public async Task<T?> TryGetValueAsync(Type entityType, int id, CancellationToken token)
+        public async Task<T?> TryGetValueAsync(int id, CancellationToken token)
         {
-            string key = GetCacheKey(entityType, id);
+            string key = GetCacheKey(typeof(T), id);
             string? cachedSerializedValue = await cache.GetStringAsync(key, token);
             if (cachedSerializedValue is null)
             {
@@ -35,9 +35,9 @@ namespace CourseApi.Data.Caching
             return cachedEntity;
         }
 
-        public async Task RemoveFromCacheAsync(Type entityType, int id, CancellationToken token)
+        public async Task RemoveFromCacheAsync(int id, CancellationToken token)
         {
-            string key = GetCacheKey(entityType, id);
+            string key = GetCacheKey(typeof(T), id);
             await cache.RemoveAsync(key, token);
         }
 
