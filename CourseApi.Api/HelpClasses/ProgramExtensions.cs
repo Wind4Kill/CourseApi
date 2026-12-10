@@ -79,7 +79,12 @@ public static class ProgramExtensions
                               Email = app.Configuration["AdminCredentials:Email"],
                         };
 
-                        await userManager.CreateAsync(admin, app.Configuration["AdminCredentials:Password"]!);
+                        var result = await userManager.CreateAsync(admin, app.Configuration["AdminCredentials:Password"]!);
+
+                        if(!result.Succeeded)
+                        {
+                              throw new ValidationException(string.Join(", ", result.Errors)); 
+                        }
 
                         Claim role = new Claim("Role", "Admin");
 
