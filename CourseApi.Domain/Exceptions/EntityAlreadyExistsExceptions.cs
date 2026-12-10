@@ -2,7 +2,7 @@ using System;
 
 namespace CourseApi.Domain.Exceptions;
 
-public class EntityAlreadyExistsExceptions:Exception
+public class EntityAlreadyExistsExceptions:BaseException
 {
-      public EntityAlreadyExistsExceptions(string message):base(message){}
+      public EntityAlreadyExistsExceptions(string message, object? scope):base(message, scope){}
 }
