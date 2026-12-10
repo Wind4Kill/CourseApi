@@ -138,18 +138,26 @@ public static class ProgramExtensions
             //       services.AddDistributedMemoryCache();
             // }
 
-
-            services.AddStackExchangeRedisCache(options =>
+            if(environment.IsDevelopment())
             {
-                  options.Configuration = configuration.GetConnectionString("RedisConnection");
-                  options.InstanceName = "CourseApi_cache";
-            });
+                  services.AddDistributedMemoryCache();
+            }
 
-            services.AddStackExchangeRedisOutputCache(options =>
+            if (environment.IsProduction())
             {
-                  options.Configuration = configuration.GetConnectionString("RedisConnection");
-                  options.InstanceName = "CourseApi_cache";
-            });
+
+                  services.AddStackExchangeRedisCache(options =>
+                  {
+                        options.Configuration = configuration.GetConnectionString("RedisConnection");
+                        options.InstanceName = "CourseApi_cache";
+                  });
+
+                  services.AddStackExchangeRedisOutputCache(options =>
+                  {
+                        options.Configuration = configuration.GetConnectionString("RedisConnection");
+                        options.InstanceName = "CourseApi_cache";
+                  });
+            }
 
             services.AddOutputCache();
             services.AddProblemDetails();
