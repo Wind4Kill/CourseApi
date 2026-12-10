@@ -83,6 +83,7 @@ namespace CourseApi.Data.Authentication
 
             RefreshToken refreshToken = new()
             {
+                RefreshTokenId = Guid.NewGuid().ToString(),
                 Expiration = DateTime.UtcNow.AddMinutes(30),
                 Token = tokensBearer.RefreshToken,
                 User = requestedUser
@@ -119,6 +120,7 @@ namespace CourseApi.Data.Authentication
 
             requestedToken = new RefreshToken()
             {
+                RefreshTokenId = Guid.NewGuid().ToString(),
                 Expiration = DateTime.UtcNow.AddMinutes(30),
                 Token = tokensBearer.RefreshToken,
                 User = requestedUser

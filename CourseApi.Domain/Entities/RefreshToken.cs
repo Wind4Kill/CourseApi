@@ -7,7 +7,7 @@ namespace CourseApi.Domain.Entities
 {
     public class RefreshToken
     {
-        public int RefreshTokenId { get; set; }
+        public string RefreshTokenId { get; set; } = null!;
 
         public string Token { get; set; } = null!;
 
