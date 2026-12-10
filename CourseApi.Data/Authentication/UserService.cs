@@ -76,8 +76,8 @@ namespace CourseApi.Data.Authentication
 
             var scopeValues = new Dictionary<string, object>
             {
-                ["Login"] = requestedUser?.UserName!,
-                ["Email"] = requestedUser?.Email!
+                ["Email"] = userCredential?.Email!,
+                ["Login"] = requestedUser?.UserName!
             };
             using (logger.BeginScope(scopeValues))
             {

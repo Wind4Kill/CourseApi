@@ -19,7 +19,8 @@ namespace CourseApi.Api.HelpClasses
             {
                 EntityNotFoundException ex => (StatusCodes.Status404NotFound, "Entity Not Found", ex.Scope),
                 EntityAlreadyExistsExceptions ex => (StatusCodes.Status400BadRequest, "Entity Already Exists", ex.Scope),
-                CredentialsException ex => (StatusCodes.Status400BadRequest, ex.Message, ex.Scope),
+                UserNotFoundException ex => (StatusCodes.Status404NotFound, "Entity Not Found", ex.Scope),
+                CredentialsException ex => (StatusCodes.Status400BadRequest, "Invalid User Input", ex.Scope),
                 _ => (StatusCodes.Status500InternalServerError, "Internal Server Error", null)
             };
 

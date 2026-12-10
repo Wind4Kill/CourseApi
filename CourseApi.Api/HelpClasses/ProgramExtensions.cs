@@ -66,38 +66,44 @@ public static class ProgramExtensions
             UserManager<User> userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
             DbContext dbContext = scope.ServiceProvider.GetRequiredService<ApplicationContext>();
 
-            var strategy = dbContext.Database.CreateExecutionStrategy();
-
-            await strategy.ExecuteAsync(async () =>
+            User requestedUser = await userManager.FindByEmailAsync(app.Configuration["AdminCredentials:Email"]);
+            if (requestedUser is null)
             {
-                  try
+                  var strategy = dbContext.Database.CreateExecutionStrategy();
 
+                  await strategy.ExecuteAsync(async () =>
                   {
-                        var transaction = await dbContext.Database.BeginTransactionAsync();
-                        User admin = new(app.Configuration["AdminCredentials:UserName"]!)
-                        {
-                              Email = app.Configuration["AdminCredentials:Email"],
-                        };
+                        try
 
-                        var result = await userManager.CreateAsync(admin, app.Configuration["AdminCredentials:Password"]!);
-
-                        if(!result.Succeeded)
                         {
-                              throw new ValidationException(string.Join(", ", result.Errors)); 
+                              var transaction = await dbContext.Database.BeginTransactionAsync();
+                              User admin = new(app.Configuration["AdminCredentials:UserName"]!)
+                              {
+                                    Email = app.Configuration["AdminCredentials:Email"],
+                              };
+
+                              var result = await userManager.CreateAsync(admin, app.Configuration["AdminCredentials:Password"]!);
+
+                              if (!result.Succeeded)
+                              {
+                                    throw new ValidationException(string.Join(", ", result.Errors));
+                              }
+
+                              Claim role = new Claim("Role", "Admin");
+
+                              await userManager.AddClaimAsync(admin, role);
+
+                              await transaction.CommitAsync();
+                        }
+                        catch (Exception)
+                        {
+                              throw;
                         }
 
-                        Claim role = new Claim("Role", "Admin");
+                  });
 
-                        await userManager.AddClaimAsync(admin, role);
 
-                        await transaction.CommitAsync();
-                  }
-                  catch (Exception)
-                  {
-                        throw;
-                  }
-
-            });
+            }
 
       }
 
@@ -143,7 +149,7 @@ public static class ProgramExtensions
             //       services.AddDistributedMemoryCache();
             // }
 
-            if(environment.IsDevelopment())
+            if (environment.IsDevelopment())
             {
                   services.AddDistributedMemoryCache();
             }
