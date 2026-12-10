@@ -12,6 +12,8 @@ namespace CourseApi.Data.Persistency.Configurations
     {
         public void Configure(EntityTypeBuilder<RefreshToken> builder)
         {
+            builder.HasKey(r => r.RefreshTokenId);
+            builder.Property(r => r.RefreshTokenId).ValueGeneratedNever();
             builder.HasOne(rt => rt.User).WithMany(u=>u.RefreshTokens).HasForeignKey(rt => rt.UserId);
             builder.Property(rt => rt.Token).HasMaxLength(200);
         }

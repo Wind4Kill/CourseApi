@@ -117,11 +117,9 @@ namespace CourseApi.Data.Persistency.Migrations
 
             modelBuilder.Entity("CourseApi.Domain.Entities.RefreshToken", b =>
                 {
-                    b.Property<int>("RefreshTokenId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("RefreshTokenId"));
+                    b.Property<string>("RefreshTokenId")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<DateTime>("Expiration")
                         .HasColumnType("timestamp with time zone");
