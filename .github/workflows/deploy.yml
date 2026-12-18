@@ -50,7 +50,7 @@ jobs:
       packages: write
 
     env:
-      ConnectionStrings__PostgreConnection: ${{secrets.NEON_CONNECTION_STRING}}
+      ConnectionStrings__NeonPostgreConnection: ${{secrets.NEON_CONNECTION_STRING}}
 
     steps:
       - name: Checkout code
