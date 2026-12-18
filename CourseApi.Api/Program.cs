@@ -42,7 +42,7 @@ else
       dbConnectionString = default;
 }
 
-builder.Services.AddData(builder.Configuration.GetConnectionString(dbConnectionString!), builder.Environment);
+builder.Services.AddData(dbConnectionString, builder.Environment);
 
 
 var app = builder.Build();
