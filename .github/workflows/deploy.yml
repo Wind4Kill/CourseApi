@@ -14,6 +14,8 @@ permissions:
   contents: read
 
 env:
+  ASPNETCORE_ENVIRONMENT: Production
+  DOTNET_ENVIRONMENT: Production
   DOTNET_VERSION: "10.0.x"
   IMAGE_NAME: ghcr.io/wind4kill/course-api
 
@@ -47,6 +49,9 @@ jobs:
       contents: read
       packages: write
 
+    env:
+      ConnectionStrings__PostgreConnection: ${{secrets.NEON_CONNECTION_STRING}}
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -65,9 +70,6 @@ jobs:
           echo "$HOME/.dotnet/tools" >> "$GITHUB_PATH"
       
       - name: Build migration bundle
-        env: 
-          ASPNETCORE_ENVIRONMENT: Production
-          DOTNET_ENVIRONMENT: Production
         run: |
           mkdir -p artifacts
           dotnet ef migrations bundle \
@@ -96,12 +98,9 @@ jobs:
             ${{ env.IMAGE_NAME }}:latest
 
       - name: Apply database migrations
-        env: 
-          ASPNETCORE_ENVIRONMENT: Production
-          DOTNET_ENVIRONMENT: Production
         run: |
           ./artifacts/efbundle \
-            --connection "${{secrets.NEON_CONNECTION_STRING}}"
+            --connection "${{env.ConnectionStrings__PostgreConnection}}"
 
       - name: Login to Azure
         uses: azure/login@v2
