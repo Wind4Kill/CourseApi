@@ -100,7 +100,7 @@ jobs:
       - name: Apply database migrations
         run: |
           ./artifacts/efbundle \
-            --connection "${{env.ConnectionStrings__PostgreConnection}}"
+            --connection "${{env.ConnectionStrings__NeonPostgreConnection}}"
 
       - name: Login to Azure
         uses: azure/login@v2
