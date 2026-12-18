@@ -66,7 +66,7 @@ public static class ProgramExtensions
             UserManager<User> userManager = scope.ServiceProvider.GetRequiredService<UserManager<User>>();
             DbContext dbContext = scope.ServiceProvider.GetRequiredService<ApplicationContext>();
 
-            User requestedUser = await userManager.FindByEmailAsync(app.Configuration["AdminCredentials:Email"]);
+            User? requestedUser = await userManager.FindByEmailAsync(app.Configuration["AdminCredentials:Email"]!);
             if (requestedUser is null)
             {
                   var strategy = dbContext.Database.CreateExecutionStrategy();
@@ -109,10 +109,6 @@ public static class ProgramExtensions
 
       public static IServiceCollection AddServices(this IServiceCollection services, IConfiguration configuration, IWebHostEnvironment environment)
       {
-            // services.AddHsts(configureOptions =>
-            // {
-            //       configureOptions.MaxAge = TimeSpan.FromMinutes(60);
-            // });
 
             services.AddExceptionHandler<CustomExceptionHandler>();
             services.AddHttpContextAccessor();
@@ -143,11 +139,6 @@ public static class ProgramExtensions
             {
                   options.AddPolicy("IsAdmin", policy => policy.RequireClaim("UserName", configuration["AdminCredentials:UserName"]!).RequireClaim("Role", "Admin"));
             });
-
-            // if (environment.IsDevelopment())
-            // {
-            //       services.AddDistributedMemoryCache();
-            // }
 
             if (environment.IsDevelopment())
             {

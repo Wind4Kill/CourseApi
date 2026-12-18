@@ -26,7 +26,23 @@ builder.Host.UseSerilog((context, configuration) =>
 });
 
 builder.Services.AddApplication(builder.Configuration);
-builder.Services.AddData(builder.Configuration.GetConnectionString("PostgreConnection")!);
+
+string? dbConnectionString;
+
+if (builder.Environment.IsDevelopment())
+{
+      dbConnectionString = builder.Configuration.GetConnectionString("PostgreConnection");
+}
+else if (builder.Environment.IsProduction())
+{
+      dbConnectionString = builder.Configuration.GetConnectionString("NeonPostgreConnection");
+}
+else
+{
+      dbConnectionString = default;
+}
+
+builder.Services.AddData(builder.Configuration.GetConnectionString(dbConnectionString!), builder.Environment);
 
 
 var app = builder.Build();
@@ -44,14 +60,12 @@ if (app.Environment.IsProduction())
               Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto
 
       };
-      // forwardedHeadersOptions.KnownIPNetworks.Clear();
-      // forwardedHeadersOptions.KnownProxies.Clear();
+      forwardedHeadersOptions.KnownIPNetworks.Clear();
+      forwardedHeadersOptions.KnownProxies.Clear();
       app.UseForwardedHeaders(forwardedHeadersOptions);
       //await app.MigratePendingMigrations();
-      // app.UseHsts();
 }
 
-// app.UseHttpsRedirection();
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();

@@ -6,23 +6,31 @@ using CourseApi.Data.Caching;
 using CourseApi.Data.Persistency;
 using CourseApi.Data.Persistency.Repositories;
 using CourseApi.Domain.Entities;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
 namespace CourseApi.Data
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddData(this IServiceCollection services, string connectionString)
+        public static IServiceCollection AddData(this IServiceCollection services, string? connectionString, IWebHostEnvironment environment)
         {
+            if (connectionString is null)
+            {
+                throw new ArgumentNullException("DB connection string wasn't provided.");
+            }
             services.AddDbContext<ApplicationContext>(options =>
             {
-                options.UseNpgsql(connectionString, npsqlOptions => npsqlOptions.EnableRetryOnFailure().SetPostgresVersion(18, 6))
-                    .LogTo((message) => Debug.WriteLine(message), LogLevel.Information)
-                    .EnableSensitiveDataLogging()
+                options.UseNpgsql(connectionString, npsqlOptions => npsqlOptions.EnableRetryOnFailure().SetPostgresVersion(18, 6));
+                if (environment.IsProduction())
+                {
+                    options.EnableSensitiveDataLogging()
                     .EnableDetailedErrors();
+                }
             });
 
             services.AddIdentityCore<User>(options =>
@@ -33,7 +41,7 @@ namespace CourseApi.Data
                 options.Password.RequireNonAlphanumeric = true;
                 options.Password.RequireUppercase = true;
             }).AddEntityFrameworkStores<ApplicationContext>();
-            
+
             services.AddScoped<ICourseRepository, CourseRepository>();
             services.AddScoped<IAuthorRepository, AuthorRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
@@ -42,7 +50,7 @@ namespace CourseApi.Data
             services.AddScoped<ITokenProvider, TokenProvider>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
-            
+
             return services;
         }
     }
